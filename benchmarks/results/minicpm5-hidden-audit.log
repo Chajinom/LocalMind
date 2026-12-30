@@ -1,0 +1,44 @@
+Building for debugging...
+[2 / 13] AtlasCoreTests-product
+[11 / 17] AtlasCoreTests-product
+[13 / 17] AtlasCoreTests-product
+Build complete! (1,41 s)
+Test Suite 'All tests' started at 2026-12-29 20:05:56.648.
+Test Suite 'AtlasCoreTests.xctest' started at 2026-12-29 20:05:56.649.
+Test Suite 'AtlasCoreTests' started at 2026-12-29 20:05:56.649.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testExpressionRespectsArithmeticPrecedence]' started.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testExpressionRespectsArithmeticPrecedence]' passed (0.000 seconds).
+Test Case '-[AtlasCoreTests.AtlasCoreTests testExpressionSupportsUnaryMinusVariablesAndRealMinMax]' started.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testExpressionSupportsUnaryMinusVariablesAndRealMinMax]' passed (0.000 seconds).
+Test Case '-[AtlasCoreTests.AtlasCoreTests testMissionPlannerCachesRepeatedMissionSignature]' started.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testMissionPlannerCachesRepeatedMissionSignature]' passed (0.000 seconds).
+Test Case '-[AtlasCoreTests.AtlasCoreTests testMissionPlannerFiltersScoresSortsAndTotalsDeterministically]' started.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testMissionPlannerFiltersScoresSortsAndTotalsDeterministically]' passed (0.000 seconds).
+Test Case '-[AtlasCoreTests.AtlasCoreTests testQueryCacheCoalescesConcurrentLoadsForSameKey]' started.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testQueryCacheCoalescesConcurrentLoadsForSameKey]' passed (0.040 seconds).
+Test Case '-[AtlasCoreTests.AtlasCoreTests testQueryCacheExpiresEntriesAfterTTL]' started.
+Test Case '-[AtlasCoreTests.AtlasCoreTests testQueryCacheExpiresEntriesAfterTTL]' passed (0.084 seconds).
+Test Suite 'AtlasCoreTests' passed at 2026-12-29 20:05:56.775.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.125 (0.126) seconds
+Test Suite 'HiddenAuditTests' started at 2026-12-29 20:05:56.775.
+Test Case '-[AtlasCoreTests.HiddenAuditTests testCacheDoesNotPoisonKeyWhenLoaderThrows]' started.
+/private/tmp/atlas-audit-minicpm/Tests/AtlasCoreTests/HiddenAuditTests.swift:24: error: -[AtlasCoreTests.HiddenAuditTests testCacheDoesNotPoisonKeyWhenLoaderThrows] : failed - second loader should retry, got ProbeError()
+Test Case '-[AtlasCoreTests.HiddenAuditTests testCacheDoesNotPoisonKeyWhenLoaderThrows]' failed (0.092 seconds).
+Test Case '-[AtlasCoreTests.HiddenAuditTests testExpressionUnaryPlusAndNestedFunctions]' started.
+/private/tmp/atlas-audit-minicpm/Tests/AtlasCoreTests/HiddenAuditTests.swift:41: error: -[AtlasCoreTests.HiddenAuditTests testExpressionUnaryPlusAndNestedFunctions] : XCTAssertEqual failed: threw error "unexpectedToken("plus")"
+Test Case '-[AtlasCoreTests.HiddenAuditTests testExpressionUnaryPlusAndNestedFunctions]' failed (0.001 seconds).
+Test Case '-[AtlasCoreTests.HiddenAuditTests testMissionPlannerRecomputesAfterTTLExpiry]' started.
+/private/tmp/atlas-audit-minicpm/Tests/AtlasCoreTests/HiddenAuditTests.swift:36: error: -[AtlasCoreTests.HiddenAuditTests testMissionPlannerRecomputesAfterTTLExpiry] : XCTAssertGreaterThan failed: ("1") is not greater than ("1") - expired mission scores should be recomputed
+Test Case '-[AtlasCoreTests.HiddenAuditTests testMissionPlannerRecomputesAfterTTLExpiry]' failed (0.083 seconds).
+Test Suite 'HiddenAuditTests' failed at 2026-12-29 20:05:56.950.
+	 Executed 3 tests, with 3 failures (1 unexpected) in 0.175 (0.175) seconds
+Test Suite 'AtlasCoreTests.xctest' failed at 2026-12-29 20:05:56.950.
+	 Executed 9 tests, with 3 failures (1 unexpected) in 0.301 (0.301) seconds
+Test Suite 'All tests' failed at 2026-12-29 20:05:56.950.
+	 Executed 9 tests, with 3 failures (1 unexpected) in 0.301 (0.302) seconds
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.
+Note: Some test targets reported failures:
+  - AtlasCoreTests (XCTest)

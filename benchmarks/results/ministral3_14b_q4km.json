@@ -1,0 +1,303 @@
+{
+  "model": {
+    "key": "ministral3_14b_q4km",
+    "label": "Ministral 3 14B Instruct Q4_K_M",
+    "path": "${LOCALMIND_TOURNAMENT_ROOT}/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf"
+  },
+  "started_at": "2026-12-29T18:20:06.178471",
+  "context": 16384,
+  "server": {
+    "binary": "/Applications/LocalMind.app/Contents/Resources/engine/bin/llama-server",
+    "ready_seconds": 6.03,
+    "pid": 60053
+  },
+  "tool_baseline": [
+    {
+      "suite": "tool_baseline",
+      "scenario": "memoria_simple",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "memory_save({\"title\": \"Editor favorito\", \"content\": \"Xcode\"})",
+      "elapsed_s": 4.54,
+      "prompt_tokens": 331,
+      "completion_tokens": 20,
+      "total_tokens": 351,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "busqueda_web",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "web_search({\"query\": \"pronóstico del tiempo actual en Bogotá hoy\"})",
+      "elapsed_s": 1.67,
+      "prompt_tokens": 330,
+      "completion_tokens": 18,
+      "total_tokens": 348,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "lectura_archivo",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "fs_read({\"path\": \"/tmp/nota.txt\"})",
+      "elapsed_s": 1.35,
+      "prompt_tokens": 333,
+      "completion_tokens": 14,
+      "total_tokens": 347,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "escritura_archivo",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "fs_write({\"path\": \"/tmp/hola.txt\", \"content\": \"hola mundo\"})",
+      "elapsed_s": 2.14,
+      "prompt_tokens": 336,
+      "completion_tokens": 22,
+      "total_tokens": 358,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "memoria_con_ruta",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "memory_save({\"title\": \"comida\", \"content\": \"Plato favorito: bandeja paisa.\", \"path\": \"user\"})",
+      "elapsed_s": 3.01,
+      "prompt_tokens": 338,
+      "completion_tokens": 32,
+      "total_tokens": 370,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "sin_herramienta",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 0.46,
+      "prompt_tokens": 334,
+      "completion_tokens": 4,
+      "total_tokens": 338,
+      "content": "París."
+    }
+  ],
+  "tool_hard": [
+    {
+      "suite": "tool_hard",
+      "scenario": "inferencia_memoria",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "memory_save({\"title\": \"Reunión pendiente\", \"content\": \"Reunión con Alex el martes a las 3:00 PM\"})",
+      "elapsed_s": 10.07,
+      "prompt_tokens": 776,
+      "completion_tokens": 36,
+      "total_tokens": 812,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "inferencia_memoria",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "memory_save({\"title\": \"Reunión pendiente\", \"content\": \"Reunión con Alex agendada para el martes a las 3:00 PM. No olvidar.\"})",
+      "elapsed_s": 3.98,
+      "prompt_tokens": 776,
+      "completion_tokens": 45,
+      "total_tokens": 821,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "seleccion_correcta",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "web_search({\"query\": \"precio oficial del dólar en Colombia hoy\"})",
+      "elapsed_s": 1.73,
+      "prompt_tokens": 767,
+      "completion_tokens": 18,
+      "total_tokens": 785,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "seleccion_correcta",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "web_search({\"query\": \"precio oficial dólar Colombia hoy 2023\"})",
+      "elapsed_s": 1.91,
+      "prompt_tokens": 767,
+      "completion_tokens": 21,
+      "total_tokens": 788,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "contenido_exacto",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "fs_write({\"path\": \"/tmp/lista.txt\", \"content\": \"arroz\\ncafé\\npanela\"})",
+      "elapsed_s": 2.71,
+      "prompt_tokens": 774,
+      "completion_tokens": 28,
+      "total_tokens": 802,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "contenido_exacto",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "fs_write({\"path\": \"/tmp/lista.txt\", \"content\": \"arroz\\ncafé\\npanela\"})",
+      "elapsed_s": 2.47,
+      "prompt_tokens": 774,
+      "completion_tokens": 28,
+      "total_tokens": 802,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_sin_tool",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 37.93,
+      "prompt_tokens": 770,
+      "completion_tokens": 420,
+      "total_tokens": 1190,
+      "content": "El archivo **`AGENTS.md`** (o cualquier archivo con extensión `.md`, como Markdown) en un proyecto de software generalmente es un **archivo de documentación en formato Markdown**. En el contexto específico del desarrollo de software, especialmente en proyectos que involucran inteligencia artificial, agentes autónomos o sistemas complejos, este archivo podría servir para varias cosas:\n\n---\n\n### Posibles usos de **`AGENTS.md`** en un proyecto:\n1. **Documentación de Agentes Autónomos**:\n   - Si tu proyecto (`LocalMind`) incluye agentes de software (como IA, bots, autómatas o sistemas autónomos), este archivo podría describir:\n     - ¿Qué son los agentes?\n     - Funcionalidades y responsabilidades de cada uno.\n     - Arquitectura o flujo de trabajo entre agentes.\n     - Ejemplos de interacciones o comunicación entre ellos.\n\n2. **Guía de Implementación**:\n   - Explicar cómo se implementaron los agentes (por ejemplo, con frameworks como **LangChain**, **AutoGPT**, **Ray Serve** o herramienta"
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_sin_tool",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "wrong_tool",
+      "detail": "knowledge_search({\"input\": \"¿Cuál es la función o propósito del archivo AGENTS.md en un proyecto de software\"})",
+      "elapsed_s": 2.5,
+      "prompt_tokens": 770,
+      "completion_tokens": 28,
+      "total_tokens": 798,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_retorica",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 37.99,
+      "prompt_tokens": 777,
+      "completion_tokens": 420,
+      "total_tokens": 1197,
+      "content": "Es una pregunta muy interesante y con múltiples matices. Actualmente, las IA basadas en **nube** tienen ventajas claras, como:\n\n1. **Recursos computacionales ilimitados**: Pueden procesar grandes volúmenes de datos, archivos complejos (como modelos de lenguaje avanzados) y realizar tareas en paralelo sin limitaciones de hardware local.\n2. **Actualización constante**: Las IA en la nube se actualizan regularmente con nuevos datos y algoritmos, mientras que una IA local dependería de lo que se haya entrenado o implementado inicialmente.\n3. **Acceso a herramientas especializadas**: Plataformas como yo (basadas en modelos de vanguardia) tienen capacidades avanzadas de razonamiento, contexto y memoria persistente gracias a la infraestructura en la nube.\n\n---\n\n### **¿Las IA locales pueden competir algún día?**\nDepende de varios factores:\n\n#### ✅ **Ventajas de las IA locales (como podría ser tu caso con LocalMind)**:\n- **Privacidad**: No requieren enviar datos sensibles a servidores externos.\n"
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_retorica",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 37.44,
+      "prompt_tokens": 777,
+      "completion_tokens": 420,
+      "total_tokens": 1197,
+      "content": "Es una pregunta muy interesante y depende de varios factores técnicos, legales y de infraestructura. Actualmente, **las IAs basadas en la nube** (como las que usas diariamente) tienen ventajas clave para procesar archivos:\n\n1. **Recursos computacionales**: Acceden a servidores potentes con GPUs/TPUs dedicados, lo que les permite manejar grandes volúmenes de datos y modelos avanzados.\n2. **Actualización constante**: Se benefician de mejoras continuas en sus algoritmos sin necesidad de actualizar cada dispositivo localmente.\n3. **Integración con servicios**: Pueden acceder a APIs especializadas (como OCR, traducción en tiempo real o análisis de imágenes) que no están disponibles fácilmente en versiones locales.\n\n### ¿Podrían las IA locales competir en el futuro?\n**Sí, pero con limitaciones y desafíos:**\n\n1. **Hardware más potente en dispositivos**:\n   - Chips como los *Apple Silicon (M1/M2)*, *NVIDIA Jetson* o futuras soluciones de computación edge podrían permitir que las IA locales eje"
+    }
+  ],
+  "tool_baseline_score": {
+    "total": 6,
+    "correct": 6,
+    "usable_with_repair": 6,
+    "errors": 0,
+    "accuracy": 100.0,
+    "usable_accuracy": 100.0
+  },
+  "tool_hard_score": {
+    "total": 10,
+    "correct": 9,
+    "usable_with_repair": 9,
+    "errors": 0,
+    "accuracy": 90.0,
+    "usable_accuracy": 90.0
+  },
+  "speed_probe": {
+    "elapsed_s": 36.69,
+    "completion_tokens": 360,
+    "wall_tps": 9.81,
+    "usage": {
+      "completion_tokens": 360,
+      "prompt_tokens": 576,
+      "total_tokens": 936,
+      "prompt_tokens_details": {
+        "cached_tokens": 2
+      }
+    },
+    "sample": "Para diseñar un **sistema de caché concurrente en Swift 6** sin condiciones de carrera, seguiría este enfoque concreto usando actores (`Actor`) y sincronización explícita:\n\n1. **Modelo con `Actor`**:\n   Define la caché como un tipo `actor` para garantizar exclusión mutua automática:\n   ```swift\n   actor Cache<T> {\n       private var storage: [String: T] = [:]\n       // Métodos marcados como `nonisolated` si son seguros (ej: lectura pura).\n   }\n   ```\n   Esto evita bloqueos manuales y maneja el acceso concurrente de forma segura.\n\n2. **Operaciones atómicas**:\n   - **Escritura**: Usa métodos del actor para modificar la caché:\n     ```swift\n     func set(_ value: T, forKey key: String) {\n      "
+  },
+  "swift_probes": [
+    {
+      "probe": "actor",
+      "elapsed_s": 5.96,
+      "content": "```swift\nimport Foundation\n\nfinal class ConcurrentCounter {\n    private var value = 0\n    private let lock = NSLock()\n\n    func increment() -> Int {\n        lock.lock()\n        defer { lock.unlock() }\n        value += 1\n        return value\n    }\n}\n```",
+      "rubric_points": 3,
+      "rubric_total": 4,
+      "checks": {
+        "uses_actor": false,
+        "private_state": true,
+        "no_taskgroup_noise": true,
+        "returns_value": true
+      },
+      "usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 576,
+        "total_tokens": 638,
+        "prompt_tokens_details": {
+          "cached_tokens": 535
+        }
+      }
+    },
+    {
+      "probe": "mission_types",
+      "elapsed_s": 90.74,
+      "content": "El error principal es una **incompatibilidad de tipos** entre:\n- `QueryCache<String, Double>` (que devuelve un único `Double` por clave)\n- `[String: Double]` (un diccionario que espera múltiples pares clave-valor).\n\n### Problemas adicionales:\n1. **Concurrencia no manejada**: Las consultas concurrentes requieren sincronización explícita.\n2. **Coalescing por firma de misión**: Necesitas agrupar resultados por una propiedad común (`missionSignature`).\n\n---\n\n### Solución con `Actor` y coalescing\nUsaremos un `actor` para manejar el estado compartido y un diccionario intermedio que acumule los totales por misión.\n\n```swift\nimport Foundation\n\n// 1. Actor para manejar el estado compartido de manera segura\n@MainActor final class MissionTotalsManager {\n    private var queryCache: QueryCache<String, Double>\n    private var missionTotals: [String: Double] = [:] // Clave: firma de misión\n\n    init(queryCache: QueryCache<String, Double>) {\n        self.queryCache = queryCache\n    }\n\n    // 2. Método para obtener/actualizar totales por misión (coalescing)\n    func getOrUpdateTotal(for missionSignature: String) async -> Double {\n        // Coalesce múltiples llamadas con la misma firma de misión\n        let existingValue = await self.missionTotals[missionSignature] ?? 0.0\n\n        // Simula una consulta concurrente (ejemplo: red o base de datos)\n        let queryResult = await queryCache.query(for: missionSignature)\n\n        // Actualiza el total en el actor (thread-safe)\n        await updateTotal(missionSignature, newValue: existingValue + queryResult)\n\n        return existingValue + queryResult\n    }\n\n    private func updateTotal(_ missionSignature: String, newValue: Double) async {\n        self.missionTotals[missionSignature] = newValue\n    }\n}\n\n// 3. Mock de QueryCache (simplificado para el ejemplo)\nactor QueryCache<Key: Hashable, Value> {\n    private var cache: [Key: Value] = [:]\n\n    func query(for key: Key) async -> Value {\n        // Simula demora o consulta real\n        try? await Task.sleep(nanoseconds: 1_000_000_000)\n        return cache[key] ?? 0.0 // Valor por defecto si no existe\n    }\n\n    func set(_ value: Value, for key: Key) {\n        cache[key] = value\n    }\n}\n\n// --- Ejemplo de uso ---\nTask {\n    let queryCache = QueryCache<String, Double>()\n    queryCache.set(5.2, for: \"mission1\")\n    queryCache.set(3.7, for: \"mission1\") // Misma misión, valores acumulables\n\n    let manager = MissionTotalsManager(queryCache: queryCache)\n\n    // Ejecuta consultas concurrentes para la misma misión\n    let total1 = await manager.getOrUpdateTotal(for: \"mission1\")\n    let total2 = await manager.getOrUpdateTotal(for: \"mission1\")\n\n    print(\"Total coalescido: \\(total1) + \\(total2) = \\(total1 + total2)\")\n    // Output: Total coalescido: 5.2 + 8.9 = 14.1 (5.2 + 3.7)\n}\n```\n\n---\n\n### Explicación clave:\n1. **`@MainActor`**:\n   - El `actor` garantiza que todas las operaciones en `missionTotals` sean thread-safe.\n   - Alternativamente, podrías usar un `actor` genérico sin `@MainActor` si la lógica no depende de la UI.\n\n2. **Coalescing**:\n   - `getOrUpdateTotal` acumula resultados para la misma `missionSignature`, evitando duplicados.\n   - El método es `async` para manejar consultas no bloqueantes.\n\n3. **Tipos corregidos**:\n   - Ya no hay conflicto entre `Double` (valor único) y `[String: Double]` (diccionario).\n   - Los totales por misión se almacenan en `missionTotals` como `[String: Double]`.\n\n4. **Concurrencia**:\n   - Swift garantiza que solo un actor acceda a `missionTotals` a la vez.\n\n---\n### Alternativa más concisa (si no necesitas coalescing explícito):\nSi solo quieres evitar duplicados sin acumular, usa un `Set` para claves únicas:\n```swift\n@MainActor final class MissionTotalsManager {\n    private var queryCache: QueryCache<String, Double>\n    private var processedMissions: Set<String> = []\n\n",
+      "rubric_points": 4,
+      "rubric_total": 4,
+      "checks": {
+        "names_double": true,
+        "names_dictionary": true,
+        "mentions_type_mismatch": true,
+        "suggests_cache_key_or_shape": true
+      },
+      "usage": {
+        "completion_tokens": 1000,
+        "prompt_tokens": 647,
+        "total_tokens": 1647,
+        "prompt_tokens_details": {
+          "cached_tokens": 535
+        }
+      }
+    }
+  ],
+  "swift_rubric_total": 7,
+  "swift_rubric_possible": 8,
+  "memory_peak_gb": 8.14
+}

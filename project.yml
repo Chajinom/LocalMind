@@ -1,0 +1,76 @@
+name: LocalMind
+options:
+  bundleIdPrefix: com.localmind
+  deploymentTarget:
+    macOS: "15.0"
+  developmentLanguage: es
+packages:
+  LocalMindCore:
+    path: Packages/LocalMindCore
+targets:
+  LocalMind:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+    dependencies:
+      - package: LocalMindCore
+        product: CoreDomain
+      - package: LocalMindCore
+        product: PersistenceStore
+      - package: LocalMindCore
+        product: InferenceEngine
+      - package: LocalMindCore
+        product: ModelHub
+      - package: LocalMindCore
+        product: MemorySystem
+      - package: LocalMindCore
+        product: AgentHarness
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: es
+        CFBundleDisplayName: LocalMind
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        NSPrincipalClass: NSApplication
+        NSSupportsAutomaticGraphicsSwitching: true
+        CFBundleLocalizations: [es, en]
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSCalendarsFullAccessUsageDescription: "LocalMind permite que tus Bots autorizados consulten y organicen eventos en tu Calendario."
+        NSCalendarsUsageDescription: "LocalMind permite que tus Bots autorizados consulten y organicen eventos en tu Calendario."
+        NSRemindersFullAccessUsageDescription: "LocalMind permite que tus Bots autorizados lean y creen Recordatorios por ti."
+        NSRemindersUsageDescription: "LocalMind permite que tus Bots autorizados lean y creen Recordatorios por ti."
+        NSContactsUsageDescription: "LocalMind permite que tus Bots autorizados busquen información en tus Contactos."
+        NSAppleEventsUsageDescription: "LocalMind permite que tus Bots autorizados interactúen con Mail, Notas y Atajos de macOS bajo tu control."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localmind.app
+        PRODUCT_NAME: LocalMind
+        EXECUTABLE_NAME: LocalMind
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: false
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: App/Resources/Info.plist
+    postBuildScripts:
+      - name: Vendor llama.cpp engine
+        basedOnDependencyAnalysis: false
+        script: |
+          if [[ ! -x "$SRCROOT/Scripts/bin/llama-server" ]]; then
+            "$SRCROOT/Scripts/bootstrap-llama-cpp.sh" > /dev/null
+          fi
+          ENGINE_DIR="$BUILT_PRODUCTS_DIR/$PRODUCT_NAME.app/Contents/Resources/engine"
+          rm -rf "$ENGINE_DIR"
+          mkdir -p "$ENGINE_DIR/bin" "$ENGINE_DIR/lib"
+          cp -f "$SRCROOT/Scripts/bin/llama-server" "$ENGINE_DIR/bin/"
+          chmod 755 "$ENGINE_DIR/bin/llama-server"
+          cp -f "$SRCROOT/Scripts/bin/llama-server-next" "$ENGINE_DIR/bin/" 2>/dev/null || true
+          chmod 755 "$ENGINE_DIR/bin/llama-server-next" 2>/dev/null || true
+          cp -f "$SRCROOT/Scripts/bin/"*.so "$ENGINE_DIR/bin/" 2>/dev/null || true
+          chmod 755 "$ENGINE_DIR/bin/"*.so 2>/dev/null || true
+          cp -f "$SRCROOT/Scripts/lib/"*.dylib "$ENGINE_DIR/lib/" 2>/dev/null || true
+          chmod 755 "$ENGINE_DIR/lib/"*.dylib 2>/dev/null || true
+        runOnlyForDeploymentPostprocessing: false

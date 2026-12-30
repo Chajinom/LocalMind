@@ -1,0 +1,20 @@
+name: Core Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  swiftpm:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Swift version
+        run: swift --version
+      - name: Build LocalMindCore
+        working-directory: Packages/LocalMindCore
+        run: swift build
+      - name: Run LocalMindCore tests
+        working-directory: Packages/LocalMindCore
+        run: swift test

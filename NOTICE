@@ -1,0 +1,22 @@
+LocalMind
+Copyright 2026 LocalMind contributors
+
+This product includes software developed by the LocalMind contributors and is
+licensed under the Apache License, Version 2.0.
+
+Third-party components and resources:
+
+- llama.cpp / ggml: used as the local inference engine. The upstream project is
+  distributed under the MIT License. This repository does not vendor upstream
+  source or binaries in git; the build scripts package locally installed builds.
+- MiniCPM5 model weights: not included. The benchmarked OpenBMB GGUF is
+  distributed separately under the Apache License 2.0, subject to the upstream
+  repository terms.
+- Ministral model weights: not included. Tested Mistral AI models are
+  distributed separately under their upstream licenses.
+- Gemma model weights: not included. Gemma models are distributed separately
+  and are subject to Google's Gemma terms of use, not Apache-2.0.
+
+Benchmark artifacts in this repository may mention third-party model names for
+measurement and interoperability purposes only. No model weights are
+redistributed by this repository.

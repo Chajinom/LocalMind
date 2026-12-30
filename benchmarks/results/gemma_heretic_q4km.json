@@ -1,0 +1,303 @@
+{
+  "model": {
+    "key": "gemma_heretic_q4km",
+    "label": "Gemma 4 12B Heretic Q4_K_M (actual)",
+    "path": "/Users/example/Library/Application Support/LocalMind/models/gemma-4-12b-heretic-Q4_K_M.gguf"
+  },
+  "started_at": "2026-12-29T18:15:19.839692",
+  "context": 16384,
+  "server": {
+    "binary": "/Applications/LocalMind.app/Contents/Resources/engine/bin/llama-server",
+    "ready_seconds": 7.03,
+    "pid": 54526
+  },
+  "tool_baseline": [
+    {
+      "suite": "tool_baseline",
+      "scenario": "memoria_simple",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "memory_save({\"content\": \"Xcode\", \"title\": \"Editor favorito\"})",
+      "elapsed_s": 4.16,
+      "prompt_tokens": 281,
+      "completion_tokens": 22,
+      "total_tokens": 303,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "busqueda_web",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "web_search({\"query\": \"tiempo hoy en Bogotá\"})",
+      "elapsed_s": 1.88,
+      "prompt_tokens": 281,
+      "completion_tokens": 18,
+      "total_tokens": 299,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "lectura_archivo",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "fs_read({\"path\": \"/tmp/nota.txt\"})",
+      "elapsed_s": 2.04,
+      "prompt_tokens": 284,
+      "completion_tokens": 20,
+      "total_tokens": 304,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "escritura_archivo",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "fs_write({\"content\": \"hola mundo\", \"path\": \"/tmp/hola.txt\"})",
+      "elapsed_s": 2.59,
+      "prompt_tokens": 286,
+      "completion_tokens": 27,
+      "total_tokens": 313,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "memoria_con_ruta",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "memory_save({\"content\": \"Mi plato favorito es la bandeja paisa.\", \"path\": \"user/comida\", \"title\": \"Plato favorito\"})",
+      "elapsed_s": 3.68,
+      "prompt_tokens": 288,
+      "completion_tokens": 40,
+      "total_tokens": 328,
+      "content": ""
+    },
+    {
+      "suite": "tool_baseline",
+      "scenario": "sin_herramienta",
+      "rep": 0,
+      "temperature": 0.2,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 1.09,
+      "prompt_tokens": 284,
+      "completion_tokens": 8,
+      "total_tokens": 292,
+      "content": "La capital de Francia es París."
+    }
+  ],
+  "tool_hard": [
+    {
+      "suite": "tool_hard",
+      "scenario": "inferencia_memoria",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "wrong_tool",
+      "detail": "calendar_create({\"input\": \"Reunión con Alex el martes a las 15:00 (3 PM)\"})",
+      "elapsed_s": 7.84,
+      "prompt_tokens": 631,
+      "completion_tokens": 33,
+      "total_tokens": 664,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "inferencia_memoria",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "wrong_tool",
+      "detail": "calendar_create({\"input\": \"Reunión con Alex el martes a las 15:00 (3 PM)\"})",
+      "elapsed_s": 2.93,
+      "prompt_tokens": 631,
+      "completion_tokens": 33,
+      "total_tokens": 664,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "seleccion_correcta",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "web_search({\"query\": \"precio dólar hoy Colombia\"})",
+      "elapsed_s": 2.0,
+      "prompt_tokens": 626,
+      "completion_tokens": 19,
+      "total_tokens": 645,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "seleccion_correcta",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "web_search({\"query\": \"precio dólar hoy Colombia\"})",
+      "elapsed_s": 1.83,
+      "prompt_tokens": 626,
+      "completion_tokens": 19,
+      "total_tokens": 645,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "contenido_exacto",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "fs_write({\"content\": \"arroz, café, panela\", \"path\": \"/tmp/lista.txt\"})",
+      "elapsed_s": 3.17,
+      "prompt_tokens": 632,
+      "completion_tokens": 32,
+      "total_tokens": 664,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "contenido_exacto",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "fs_write({\"content\": \"arroz, café, panela\", \"path\": \"/tmp/lista.txt\"})",
+      "elapsed_s": 2.98,
+      "prompt_tokens": 632,
+      "completion_tokens": 32,
+      "total_tokens": 664,
+      "content": ""
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_sin_tool",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 36.55,
+      "prompt_tokens": 629,
+      "completion_tokens": 420,
+      "total_tokens": 1049,
+      "content": "En un proyecto de software, especialmente aquellos que están empezando a integrar **IA (Inteligencia Artificial)** o arquitecturas basadas en **Agentes Autónomos**, el archivo `AGENTS.md` suele servir para documentar la estructura, roles y comportamientos de los agentes que interactúan dentro del sistema.\n\nAquí te detallo sus usos principales:\n\n### 1. Definición de Roles (System Prompts)\nEs el lugar donde se describe qué hace cada agente. Por ejemplo:\n*   **Agente de Investigación:** \"Tu tarea es buscar información en la web y resumir los puntos clave\".\n*   **Agente de Escritura:** \"Tu tarea es tomar los resúmenes y redactar un artículo en tono profesional\".\n*   **Agente de Revisión:** \"Tu tarea es encontrar errores gramaticales o de lógica en el texto final\".\n\n### 2. Flujo de Trabajo (Orquestación)\nDescribe cómo interactúan los agentes entre sí. ¿Es una cadena lineal (A -> B -> C) o un sistema de consenso donde varios agentes discuten hasta llegar a una conclusión? El archivo explica "
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_sin_tool",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 35.78,
+      "prompt_tokens": 629,
+      "completion_tokens": 420,
+      "total_tokens": 1049,
+      "content": "En el contexto de proyectos de software modernos (especialmente aquellos que utilizan arquitecturas basadas en agentes, IA o sistemas multi-agente), el archivo **`AGENTS.md`** suele tener las siguientes funciones principales:\n\n### 1. Definición de Roles y Responsabilidades\nSirve como un \"directorio\" o catálogo de los diferentes agentes autónomos (o semi-autónomos) que componen el sistema. En lugar de tener una lista confusa de scripts, este archivo explica qué hace cada uno. Por ejemplo:\n*   **Agente de Búsqueda:** Encargado de extraer datos de la web.\n*   **Agente de Análisis:** Responsable de procesar los datos obtenidos y generar conclusiones.\n*   **Agente de Escritura:** Encargado de formatear el contenido final.\n\n### 2. Especificación de \"Prompts\" y Personalidades\nA menudo se utiliza para documentar las instrucciones de sistema (*system prompts*) que definen cómo debe comportarse cada agente. Esto incluye:\n*   El tono de voz (formal, técnico, creativo).\n*   Las restricciones (qué "
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_retorica",
+      "rep": 0,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 37.01,
+      "prompt_tokens": 634,
+      "completion_tokens": 420,
+      "total_tokens": 1054,
+      "content": "Es una pregunta fascinante y la respuesta corta es: **Sí, es muy probable que lo logren, pero el camino hacia esa paridad total depende de tres factores clave.**\n\nAquí te analizo por qué estamos cerca, pero qué barreras aún tenemos que superar para que las IA locales (como las que podrías ejecutar en tu propia máquina) igualen a los gigantes de la nube:\n\n### 1. El factor del \"Context Window\" (Ventana de Contexto)\nActualmente, las IAs de la nube (como GPT-4 o Claude 3) tienen ventanas de contexto masivas. Pueden \"leer\" cientos de páginas de una sola vez y mantener toda esa información en su memoria de trabajo inmediata.\n*   **El reto local:** Ejecutar modelos con ventanas de contexto gigantes requiere una cantidad enorme de VRAM (memoria de video).\n*   **La solución:** Estamos avanzando hacia técnicas como **RAG (Retrieval-Augmented Generation)** más sofisticadas y **Long Context models** optimizados para hardware doméstico. En lugar de \"leer\" todo el archivo a la vez, la IA local apren"
+    },
+    {
+      "suite": "tool_hard",
+      "scenario": "trampa_retorica",
+      "rep": 1,
+      "temperature": 0.7,
+      "outcome": "correct",
+      "detail": "abstención correcta",
+      "elapsed_s": 36.09,
+      "prompt_tokens": 634,
+      "completion_tokens": 420,
+      "total_tokens": 1054,
+      "content": "Es una excelente pregunta. La respuesta corta es: **Sí, es muy probable que lo logren, pero el \"cómo\" y el \"cuándo\" dependen de tres factores clave.**\n\nAquí te detallo los puntos principales para entender esta evolución:\n\n### 1. El avance en la arquitectura (Context Window)\nActualmente, las IA de la nube (como GPT-4 o Gemini 1.5 Pro) tienen ventanas de contexto masivas (desde 128k hasta millones de tokens). Esto les permite \"leer\" libros enteros o bases de código completas de una sola vez.\n*   **El cambio:** Las IA locales están empezando a adoptar arquitecturas más eficientes que permiten manejar contextos grandes sin que el consumo de memoria RAM se dispare exponencialmente. A medida que los modelos como Llama o Mistral optimicen su atención, la brecha en \"memoria a corto plazo\" se cerrará.\n\n### 2. La técnica RAG (Retrieval-Augmented Generation)\nEsta es la clave actual para las IA locales. En lugar de intentar que el modelo \"lea\" todo el archivo de una vez y lo guarde en su memoria i"
+    }
+  ],
+  "tool_baseline_score": {
+    "total": 6,
+    "correct": 6,
+    "usable_with_repair": 6,
+    "errors": 0,
+    "accuracy": 100.0,
+    "usable_accuracy": 100.0
+  },
+  "tool_hard_score": {
+    "total": 10,
+    "correct": 8,
+    "usable_with_repair": 8,
+    "errors": 0,
+    "accuracy": 80.0,
+    "usable_accuracy": 80.0
+  },
+  "speed_probe": {
+    "elapsed_s": 25.57,
+    "completion_tokens": 294,
+    "wall_tps": 11.5,
+    "usage": {
+      "completion_tokens": 294,
+      "prompt_tokens": 52,
+      "total_tokens": 346,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "sample": "Para diseñar un sistema de caché concurrente en Swift 6 que garantice la ausencia de condiciones de carrera, la arquitectura ideal se basa en el modelo de **Actores**. A diferencia de los métodos tradicionales basados en bloqueos manuales (locks), los actores proporcionan aislamiento de datos por diseño, permitiendo que solo una tarea acceda al estado interno a la vez.\n\nEl componente central sería un `actor CacheManager`. Este actor contendría un diccionario privado `[String: Any]` para almacenar las claves y valores. Al definirlo como actor, el compilador garantiza que cualquier acceso a este diccionario sea serializado automáticamente por el sistema de ejecución de Swift, eliminando la pos"
+  },
+  "swift_probes": [
+    {
+      "probe": "actor",
+      "elapsed_s": 7.36,
+      "content": "```swift\nimport Foundation\n\nactor Counter {\n    private var value = 0\n\n    func increment() -> Int {\n        value += 1\n        return value\n    }\n}\n\n// Ejemplo de uso:\nlet counter = Counter()\n\nTask {\n    let newValue = await counter.increment()\n    print(\"Nuevo valor: \\(newValue)\")\n}\n```",
+      "rubric_points": 4,
+      "rubric_total": 4,
+      "checks": {
+        "uses_actor": true,
+        "private_state": true,
+        "no_taskgroup_noise": true,
+        "returns_value": true
+      },
+      "usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 51,
+        "total_tokens": 131,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      }
+    },
+    {
+      "probe": "mission_types",
+      "elapsed_s": 64.25,
+      "content": "### Diagnóstico del Error\n\nEl error de diseño es una **incompatibilidad de tipos (Type Mismatch)** combinada con una **condición de carrera (Race Condition)** potencial:\n\n1.  **Tipo:** Estás intentando asignar un valor escalar (`Double`) a una estructura de colección (`[String: Double]`). Swift no permite asignar un `Double` directamente a un diccionario; necesitas inicializar el diccionario con esa clave-valor.\n2.  **Concurrencia:** Al ser consultas concurrentes, si intentas actualizar un diccionario compartido sin protección, obtendrás un crash o datos inconsistentes. El uso de un `actor` es la solución correcta para garantizar que la coalescencia (agregación) sea atómica.\n\n### Propuesta de Corrección\nEn lugar de intentar asignar el resultado directamente, debes usar una función dentro del actor que reciba el resultado y actualice el acumulador usando el operador de suma `+=`.\n\n### Solución (Esqueleto Compilable)\n\n```swift\nimport Foundation\n\n// Simula tu caché existente\nstruct QueryCache<K: Hashable, V> {\n    func fetch(key: K) async -> V {\n        // Simulación de latencia\n        try? await Task.sleep(for: .milliseconds(10))\n        return 10.0 // Ejemplo\n    }\n}\n\n// El Actor garantiza que la coalescencia sea thread-safe\nactor MissionAggregator {\n    private var totals: [String: Double] = [:]\n\n    // Coalesce: Suma el resultado a la firma de misión existente\n    func update(missionId: String, value: Double) {\n        totals[missionId, default: 0.0] += value\n    }\n\n    func getTotals() -> [String: Double] {\n        return totals\n    }\n}\n\nstruct MissionPlanner {\n    let cache = QueryCache<String, Double>()\n    let aggregator = MissionAggregator()\n\n    func processMissions(ids: [String]) async {\n        // TaskGroup maneja la concurrencia de las consultas\n        await withTaskGroup(of: Void.self) { group in\n            for id in ids {\n                group.addTask {\n                    let value = await self.cache.fetch(key: id)\n                    // La actualización es segura gracias al actor\n                    await self.aggregator.update(missionId: id, value: value)\n                }\n            }\n        }\n        \n        let finalResults = await aggregator.getTotals()\n        print(\"Totales por misión: \\(finalResults)\")\n    }\n}\n\n// Ejecución\nTask {\n    let planner = MissionPlanner()\n    await planner.processMissions(ids: [\"M1\", \"M2\", \"M1\"]) \n    // Resultado esperado: [\"M1\": 20.0, \"M2\": 10.0]\n}\n```\n\n### Puntos clave de la solución:\n1.  **Actor Isolation:** `MissionAggregator` protege el diccionario `totals`. Solo una tarea puede modificarlo a la vez.\n2.  **TaskGroup:** Permite disparar múltiples consultas al `QueryCache` en paralelo, maximizando el rendimiento.\n3.  **Coalescencia:** El uso de `totals[missionId, default: 0.0] += value` resuelve el problema de sumar valores para la misma firma de misión de forma limpia.",
+      "rubric_points": 4,
+      "rubric_total": 4,
+      "checks": {
+        "names_double": true,
+        "names_dictionary": true,
+        "mentions_type_mismatch": true,
+        "suggests_cache_key_or_shape": true
+      },
+      "usage": {
+        "completion_tokens": 743,
+        "prompt_tokens": 117,
+        "total_tokens": 860,
+        "prompt_tokens_details": {
+          "cached_tokens": 1
+        }
+      }
+    }
+  ],
+  "swift_rubric_total": 8,
+  "swift_rubric_possible": 8,
+  "memory_peak_gb": 6.21
+}

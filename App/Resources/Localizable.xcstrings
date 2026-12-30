@@ -1,0 +1,240 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "chat.composer.hint" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Return to send · Shift + Return for new line · 100% Private & Local" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Enter para enviar · Shift + Enter salto de línea · 100% Privado y Local" } }
+      }
+    },
+    "chat.composer.placeholder" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Message your local AI…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Escribe un mensaje a tu IA local…" } }
+      }
+    },
+    "chat.copied" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copied" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Copiado" } }
+      }
+    },
+    "chat.copy" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Copy" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Copiar" } }
+      }
+    },
+    "chat.delete" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete conversation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Eliminar conversación" } }
+      }
+    },
+    "chat.empty.prompt1" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Help me design a software architecture step by step" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ayúdame a diseñar una arquitectura de software paso a paso" } }
+      }
+    },
+    "chat.empty.prompt2" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Summarize key ideas and challenge my assumptions" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Analiza mis ideas y cuestiona mis supuestos con rigor" } }
+      }
+    },
+    "chat.empty.prompt3" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Explain how to optimize Swift concurrency cleanly" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Explícame cómo estructurar concurrencia estricta en Swift 6" } }
+      }
+    },
+    "chat.empty.subtitle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Running 100% locally on Apple Silicon Metal — zero data leaves your Mac." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Corriendo 100% en tu Mac con Metal — ningún dato sale de tu equipo." } }
+      }
+    },
+    "chat.empty.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "What are we building today?" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "¿Qué vamos a construir hoy?" } }
+      }
+    },
+    "chat.failed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Generation failed" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Error al generar" } }
+      }
+    },
+    "chat.new" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New conversation" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nueva conversación" } }
+      }
+    },
+    "chat.thinking" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Reasoning" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Pensamiento" } }
+      }
+    },
+    "chat.thinking.live" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Thinking…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Razonando…" } }
+      }
+    },
+    "chat.untitled" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "New chat" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Nuevo chat" } }
+      }
+    },
+    "engine.failed" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Engine error" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Error de motor" } }
+      }
+    },
+    "engine.loading" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Loading model…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargando modelo…" } }
+      }
+    },
+    "engine.ready" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ready" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Listo" } }
+      }
+    },
+    "engine.stopped" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Select model" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir modelo" } }
+      }
+    },
+    "models.activate" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Load" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cargar" } }
+      }
+    },
+    "models.active" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Active" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Activo" } }
+      }
+    },
+    "models.download" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download from Ollama Registry" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descargar del Registro de Ollama" } }
+      }
+    },
+    "models.download.button" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Download" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descargar" } }
+      }
+    },
+    "models.download.placeholder" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "name:tag (e.g. gemma4:12b, qwen3:8b)" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "nombre:etiqueta (ej. gemma4:12b, qwen3:8b)" } }
+      }
+    },
+    "models.Download.subtitle" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pull GGUF weights directly with SHA-256 verification — no external daemon required." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Descarga pesos GGUF directo con verificación SHA-256 sin depender de demonios externos." } }
+      }
+    },
+    "models.empty" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No local models found yet. Download one below to begin." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Aún no hay modelos locales. Descarga uno abajo para comenzar." } }
+      }
+    },
+    "models.fit.comfortable" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Optimal" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Óptimo" } }
+      }
+    },
+    "models.fit.risky" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Heavy for RAM" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Exigente en RAM" } }
+      }
+    },
+    "models.fit.tight" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Balanced fit" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Ajustado" } }
+      }
+    },
+    "models.hardware.ram" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unified Memory: %@ GB" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Memoria unificada: %@ GB" } }
+      }
+    },
+    "models.hardware.vram" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Metal GPU Budget: %@ GB" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Presupuesto GPU Metal: %@ GB" } }
+      }
+    },
+    "models.local" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Installed Brains" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Cerebros instalados" } }
+      }
+    },
+    "models.manage" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open Model Hub…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Abrir catálogo de modelos…" } }
+      }
+    },
+    "models.refresh" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Rescan disk" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Reescanear disco" } }
+      }
+    },
+    "models.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Model Hub" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Modelos" } }
+      }
+    },
+    "sidebar.chats" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Chats" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Chats" } }
+      }
+    },
+    "sidebar.conversations" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "History" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Historial" } }
+      }
+    },
+    "sidebar.empty" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "No conversations yet" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Sin conversaciones aún" } }
+      }
+    },
+    "sidebar.models" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Models" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Modelos" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

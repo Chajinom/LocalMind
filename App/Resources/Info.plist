@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleDisplayName</key>
+	<string>LocalMind</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>es</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>LocalMind permite que tus Bots autorizados interactúen con Mail, Notas y Atajos de macOS bajo tu control.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>LocalMind permite que tus Bots autorizados consulten y organicen eventos en tu Calendario.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>LocalMind permite que tus Bots autorizados consulten y organicen eventos en tu Calendario.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>LocalMind permite que tus Bots autorizados busquen información en tus Contactos.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>LocalMind permite que tus Bots autorizados lean y creen Recordatorios por ti.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>LocalMind permite que tus Bots autorizados lean y creen Recordatorios por ti.</string>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+</dict>
+</plist>

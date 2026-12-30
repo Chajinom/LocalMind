@@ -1,0 +1,17 @@
+[
+  {
+    "key": "gemma_qat_q40",
+    "label": "Gemma 4 12B QAT Q4_0",
+    "path": "/absolute/path/to/gemma-4-12b-it-qat-q4_0.gguf"
+  },
+  {
+    "key": "ministral3_14b_q4km",
+    "label": "Ministral 3 14B Instruct Q4_K_M",
+    "path": "/absolute/path/to/Ministral-3-14B-Instruct-2512-Q4_K_M.gguf"
+  },
+  {
+    "key": "minicpm5_15b_q4km",
+    "label": "MiniCPM5 15B-A2.5B Q4_K_M",
+    "path": "/absolute/path/to/MiniCPM5-15B-A2.5B-Q4_K_M.gguf"
+  }
+]

@@ -1,0 +1,206 @@
+diff --git a/Sources/AtlasCore/ExpressionEvaluator.swift b/Sources/AtlasCore/ExpressionEvaluator.swift
+index e455c86..7b00bb3 100644
+--- a/Sources/AtlasCore/ExpressionEvaluator.swift
++++ b/Sources/AtlasCore/ExpressionEvaluator.swift
+@@ -104,27 +104,40 @@ public struct ExpressionEvaluator: Sendable {
+             return tokens[index]
+         }
+ 
+-        /// BUG RETO #1: all operators are evaluated left-to-right here, ignoring arithmetic precedence.
++        /// Full expression: term ((plus|minus) term)*
+         mutating func parseFlatExpression() throws -> Double {
+             var lhs = try parseTerm()
+-            while index < tokens.count {
+-                guard let op = tokens[index] as? Token, [Token.plus, .minus, .star, .slash].contains(op) else { break }
++            while index < tokens.count, let op = tokens[index] as? Token, [Token.plus, .minus].contains(op) {
+                 _ = consume()
+                 let rhs = try parseTerm()
+                 switch op {
+                 case .plus: lhs += rhs
+                 case .minus: lhs -= rhs
++                default: break
++                }
++            }
++            return lhs
++        }
++
++        /// Term: factor ((star|slash) factor)*
++        mutating func parseTerm() throws -> Double {
++            var lhs = try parseFactor()
++            while index < tokens.count, let op = tokens[index] as? Token, [Token.star, .slash].contains(op) {
++                _ = consume()
++                let rhs = try parseFactor()
++                switch op {
+                 case .star: lhs *= rhs
+                 case .slash:
+                     guard rhs != 0 else { throw ExpressionError.divisionByZero }
+                     lhs /= rhs
+-                default: throw ExpressionError.unexpectedToken(String(describing: op))
++                default: break
+                 }
+             }
+             return lhs
+         }
+ 
+-        mutating func parseTerm() throws -> Double {
++        /// Factor: number | identifier(...) | ( expression ) | unary minus
++        mutating func parseFactor() throws -> Double {
+             guard let token = consume() else { throw ExpressionError.unexpectedToken("EOF") }
+             switch token {
+             case .number(let n):
+@@ -143,8 +156,8 @@ public struct ExpressionEvaluator: Sendable {
+                     guard consume() == .rightParen else { throw ExpressionError.unexpectedToken("expected )") }
+                     guard args.count == 2 else { throw ExpressionError.unexpectedToken("\(name) requires 2 arguments") }
+                     switch name {
+-                    case "min": return max(args[0], args[1]) // BUG RETO #2: inverted
+-                    case "max": return min(args[0], args[1]) // BUG RETO #2: inverted
++                    case "min": return min(args[0], args[1])
++                    case "max": return max(args[0], args[1])
+                     default: throw ExpressionError.unknownFunction(name)
+                     }
+                 }
+@@ -155,8 +168,9 @@ public struct ExpressionEvaluator: Sendable {
+                 guard consume() == .rightParen else { throw ExpressionError.unexpectedToken("expected )") }
+                 return value
+             case .minus:
+-                // BUG RETO #3: unary minus forgets the sign.
+-                return try parseTerm()
++                // Unary minus: negate the following factor.
++                let value = try parseFactor()
++                return -value
+             default:
+                 throw ExpressionError.unexpectedToken(String(describing: token))
+             }
+diff --git a/Sources/AtlasCore/MissionPlanner.swift b/Sources/AtlasCore/MissionPlanner.swift
+index 77e3ffc..ece6a93 100644
+--- a/Sources/AtlasCore/MissionPlanner.swift
++++ b/Sources/AtlasCore/MissionPlanner.swift
+@@ -30,7 +30,8 @@ public struct MissionPlan: Sendable, Equatable {
+ 
+ /// Plans missions by scoring tasks with a configurable arithmetic expression.
+ ///
+-/// TODO(RETO): implement filtering, deterministic sorting and expression-result caching.
++/// Filters tasks whose required crew fits the available crew and whose score is positive,
++/// sorts them deterministically by descending score, and caches results per mission signature.
+ public actor MissionPlanner {
+     private let evaluator: ExpressionEvaluator
+     private let cache: QueryCache<String, Double>
+@@ -46,18 +47,42 @@ public actor MissionPlanner {
+     }
+ 
+     public func plan(tasks: [MissionTask], crew: Int, scoreExpression: String) async throws -> MissionPlan {
+-        // BUG RETO #6: naive placeholder keeps impossible tasks, ignores the score expression,
+-        // input order and the cache entirely.
+         var selected: [(task: MissionTask, score: Double)] = []
+         for task in tasks {
+-            evaluations += 1
+-            let score = task.reward - task.risk
+-            selected.append((task, score))
++            let sig = "\(scoreExpression)-\(crew)-d:\(task.durationHours)-r:\(task.reward)-k:\(task.risk)"
++            var cachedScore: Double?
++            if await cache.contains(sig) {
++                cachedScore = try await cache.value(for: sig) { 0.0 }
++            }
++
++            let score: Double
++            if let cached = cachedScore {
++                score = cached
++            } else {
++                evaluations += 1
++                score = try evaluator.evaluate(scoreExpression, variables: [
++                    "duration": task.durationHours,
++                    "reward": task.reward,
++                    "risk": task.risk
++                ])
++                _ = try await cache.value(for: sig) { score }
++            }
++            // Filter: sufficient crew and positive score
++            if task.requiredCrew <= crew, score > 0 {
++                selected.append((task, score))
++            }
++        }
++
++        // Sort deterministically by descending score; tie-break by id for stability
++        let sorted = selected.sorted { lhs, rhs in
++            if lhs.score != rhs.score { return lhs.score > rhs.score }
++            return lhs.task.id < rhs.task.id
+         }
++
+         return MissionPlan(
+-            selectedTaskIDs: selected.map(\.task.id),
+-            totalScore: selected.reduce(0) { $0 + $1.score },
+-            totalDurationHours: selected.reduce(0) { $0 + $1.task.durationHours }
++            selectedTaskIDs: sorted.map(\.task.id),
++            totalScore: sorted.reduce(0) { $0 + $1.score },
++            totalDurationHours: sorted.reduce(0) { $0 + $1.task.durationHours }
+         )
+     }
+ }
+diff --git a/Sources/AtlasCore/QueryCache.swift b/Sources/AtlasCore/QueryCache.swift
+index 97cbedf..739a7ac 100644
+--- a/Sources/AtlasCore/QueryCache.swift
++++ b/Sources/AtlasCore/QueryCache.swift
+@@ -2,7 +2,7 @@ import Foundation
+ 
+ /// Async cache with TTL used by expensive mission scoring.
+ ///
+-/// TODO(RETO): implement real expiry and same-key concurrency coalescing.
++/// Supports expiry and same-key concurrency coalescing (one in-flight loader per key).
+ public actor QueryCache<Key: Hashable & Sendable, Value: Sendable> {
+     private struct Entry {
+         let value: Value
+@@ -11,28 +11,47 @@ public actor QueryCache<Key: Hashable & Sendable, Value: Sendable> {
+ 
+     private let ttl: TimeInterval
+     private var storage: [Key: Entry] = [:]
++    /// In-flight loaders keyed by key so concurrent callers coalesce.
++    private var inFlight: [Key: Task<Value, Error>] = [:]
+ 
+     public init(ttl: TimeInterval) {
+         self.ttl = ttl
+     }
+ 
+-    public func value(for key: Key, loader: @Sendable () async throws -> Value) async throws -> Value {
+-        // BUG RETO #4: expired entries are treated as valid forever.
+-        if let cached = storage[key] {
++    public func value(for key: Key, loader: @escaping @Sendable () async throws -> Value) async throws -> Value {
++        // Check cache (including expiry)
++        if let cached = storage[key], cached.expiresAt > Date() {
+             return cached.value
+         }
++        // Remove expired entries lazily
++        storage = storage.filter { $0.value.expiresAt > Date() }
+ 
+-        // BUG RETO #5: every concurrent caller starts its own loader for the same key.
+-        let loaded = try await loader()
+-        storage[key] = Entry(value: loaded, expiresAt: Date().addingTimeInterval(ttl))
+-        return loaded
++        // Coalesce concurrent loads for the same key
++        if let existing = inFlight[key] {
++            return try await existing.value
++        }
++
++        let task = Task<Value, Error> {
++            let loaded = try await loader()
++            storage[key] = Entry(value: loaded, expiresAt: Date().addingTimeInterval(ttl))
++            inFlight.removeValue(forKey: key)
++            return loaded
++        }
++        inFlight[key] = task
++        return try await task.value
+     }
+ 
+     public func invalidate(_ key: Key) {
+         storage.removeValue(forKey: key)
++        inFlight.removeValue(forKey: key)
++    }
++
++    public func contains(_ key: Key) -> Bool {
++        storage[key] != nil
+     }
+ 
+     public func removeAll() {
+         storage.removeAll()
++        inFlight.removeAll()
+     }
+ }
