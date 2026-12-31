@@ -133,6 +133,24 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Hora local" } }
       }
     },
+    "livenews.empty" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "I couldn’t fetch live headlines right now." } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "No pude consultar titulares en vivo en este momento." } }
+      }
+    },
+    "livenews.loading" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Fetching live headlines…" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Consultando titulares en vivo…" } }
+      }
+    },
+    "livenews.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "News radar" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Radar de noticias" } }
+      }
+    },
     "models.activate" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Load" } },

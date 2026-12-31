@@ -643,6 +643,14 @@ final class AgentLoopActorTests: XCTestCase {
         XCTAssertTrue(filtered[0].contains("[El Tiempo](https://www.eltiempo.com)"))
         XCTAssertTrue(filtered[0].contains("400 millones"))
 
+        let structured = NewsRadarTool.parseRichRSSItems(xml: sampleRSS, allowLottery: false)
+        XCTAssertEqual(structured.count, 1)
+        XCTAssertEqual(structured.first?.source, "El Tiempo")
+        XCTAssertEqual(structured.first?.sourceURL, "https://www.eltiempo.com")
+        XCTAssertFalse(structured.first?.title.hasSuffix(" - El Tiempo") == true)
+        XCTAssertNotNil(structured.first?.publishedAt)
+        XCTAssertTrue(structured.first?.summary?.contains("400 millones") == true)
+
         let withLottery = NewsRadarTool.parseRichRSS(xml: sampleRSS, allowLottery: true)
         XCTAssertEqual(withLottery.count, 2)
     }

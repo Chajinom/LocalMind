@@ -1160,9 +1160,10 @@ final class AppState {
     func send(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let outgoingAttachments = pendingAttachments
-        let canAnswerLocally = outgoingAttachments.isEmpty
-            && preferences.livingResponsesEnabled
-            && LiveResponsePlanner.isDirectClockQuery(trimmed)
+        let directResponseIntent = outgoingAttachments.isEmpty && preferences.livingResponsesEnabled
+            ? LiveResponsePlanner.directIntent(forUserText: trimmed)
+            : nil
+        let canAnswerLocally = directResponseIntent != nil
         guard (!trimmed.isEmpty || !outgoingAttachments.isEmpty),
               engineStatus == .ready || canAnswerLocally,
               !isGenerating else { return }
@@ -1217,35 +1218,12 @@ final class AppState {
                 }
             }
 
-            if canAnswerLocally {
-                let components = LiveResponsePlanner.components(
-                    forUserText: effectivePrompt,
-                    enabled: true
-                )
-                var timeStyle = Date.FormatStyle.dateTime.hour().minute().second()
-                if let zoneID = components.first?.props["timezone"],
-                   let zone = TimeZone(identifier: zoneID) {
-                    timeStyle.timeZone = zone
-                }
-                let answer = String(
-                    format: String(localized: "liveclock.answer"),
-                    Date().formatted(timeStyle)
-                )
-                let assistant = ChatMessage(
-                    role: .assistant,
-                    content: answer,
-                    status: .completed,
-                    responseComponents: components,
-                    modelLabel: "Local"
-                )
-                try? await chatRepo?.insert(message: assistant, conversationID: conversationID)
-                messages.append(assistant)
-                if var conversation = conversations.first(where: { $0.id == conversationID }) {
-                    conversation.updatedAt = .init()
-                    try? await chatRepo?.updateConversation(conversation)
-                    if let index = conversations.firstIndex(where: { $0.id == conversationID }) {
-                        conversations[index] = conversation
-                    }
+            if canAnswerLocally, let directResponseIntent {
+                switch directResponseIntent {
+                case .clock:
+                    await completeLocalClockTurn(conversationID: conversationID, prompt: effectivePrompt)
+                case .newsDigest:
+                    await completeLocalNewsTurn(conversationID: conversationID, prompt: effectivePrompt)
                 }
                 isGenerating = false
                 return
@@ -1256,6 +1234,71 @@ final class AppState {
                 userMessage: userMessage,
                 autoInitialTitle: autoInitialTitle
             )
+        }
+    }
+
+    private func completeLocalClockTurn(conversationID: UUID, prompt: String) async {
+        let components = LiveResponsePlanner.components(
+            forUserText: prompt,
+            enabled: true
+        )
+        var timeStyle = Date.FormatStyle.dateTime.hour().minute().second()
+        if let zoneID = components.first?.props["timezone"],
+           let zone = TimeZone(identifier: zoneID) {
+            timeStyle.timeZone = zone
+        }
+        let answer = String(
+            format: String(localized: "liveclock.answer"),
+            Date().formatted(timeStyle)
+        )
+        let assistant = ChatMessage(
+            role: .assistant,
+            content: answer,
+            status: .completed,
+            responseComponents: components,
+            modelLabel: "Local"
+        )
+        try? await chatRepo?.insert(message: assistant, conversationID: conversationID)
+        messages.append(assistant)
+        await markConversationUpdated(conversationID)
+    }
+
+    private func completeLocalNewsTurn(conversationID: UUID, prompt: String) async {
+        var assistant = ChatMessage(
+            role: .assistant,
+            content: String(localized: "livenews.loading"),
+            status: .streaming,
+            modelLabel: "Local"
+        )
+        try? await chatRepo?.insert(message: assistant, conversationID: conversationID)
+        messages.append(assistant)
+
+        let topics = LiveResponsePlanner.newsTopics(forUserText: prompt)
+        let country = Locale.current.region?.identifier ?? "CO"
+        let payload = await NewsDigestService().fetchDigest(topics: topics, country: country)
+
+        if payload.sections.isEmpty {
+            assistant.content = String(localized: "livenews.empty")
+        } else {
+            assistant.content = payload.markdownFallback()
+            if let component = LiveResponseComponent.newsDigest(payload: payload) {
+                assistant.responseComponents = [component]
+            }
+        }
+        assistant.status = .completed
+        try? await chatRepo?.update(message: assistant)
+        if let index = messages.firstIndex(where: { $0.id == assistant.id }) {
+            messages[index] = assistant
+        }
+        await markConversationUpdated(conversationID)
+    }
+
+    private func markConversationUpdated(_ conversationID: UUID) async {
+        guard var conversation = conversations.first(where: { $0.id == conversationID }) else { return }
+        conversation.updatedAt = .init()
+        try? await chatRepo?.updateConversation(conversation)
+        if let index = conversations.firstIndex(where: { $0.id == conversationID }) {
+            conversations[index] = conversation
         }
     }
 

@@ -457,9 +457,12 @@ private struct AssistantMessageView: View {
                     }
                 }
 
-                if !message.content.isEmpty {
+                let hasRenderedNewsDigest = message.responseComponents.contains {
+                    $0.kind == .newsDigest && $0.decodedNewsDigestPayload != nil
+                }
+                if !message.content.isEmpty && !hasRenderedNewsDigest {
                     MarkdownMessageContent(rawText: message.content)
-                } else if message.status == .streaming
+                } else if message.content.isEmpty && message.status == .streaming
                             && (message.thinking ?? "").isEmpty
                             && message.agentSteps.isEmpty {
                     HStack(spacing: 8) {
@@ -508,7 +511,7 @@ private struct AssistantMessageView: View {
                         }
                         .buttonStyle(.plain)
 
-                        if !appState.isGenerating && appState.engineStatus == .ready {
+                        if !appState.isGenerating && appState.engineStatus == .ready && message.modelLabel != "Local" {
                             Button {
                                 appState.retryAssistantMessage(message)
                             } label: {
@@ -843,7 +846,7 @@ struct ComposerView: View {
     private var canAnswerLocally: Bool {
         appState.pendingAttachments.isEmpty
             && appState.preferences.livingResponsesEnabled
-            && LiveResponsePlanner.isDirectClockQuery(draft)
+            && LiveResponsePlanner.directIntent(forUserText: draft) != nil
     }
 
     private var canSend: Bool {

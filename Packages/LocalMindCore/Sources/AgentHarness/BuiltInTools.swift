@@ -1040,6 +1040,10 @@ public struct NewsRadarTool: AgentTool {
     }
 
     static func fetchTopicRSS(topic: String, country: String, allowLottery: Bool) async -> [String] {
+        await fetchTopicRSSItems(topic: topic, country: country, allowLottery: allowLottery).map(formatRSSItem)
+    }
+
+    static func fetchTopicRSSItems(topic: String, country: String, allowLottery: Bool) async -> [LiveNewsItem] {
         let cleaned = topic
             .replacingOccurrences(
                 of: #"\b(noticias?|relevantes?|principales?|hoy|del?\s+d[ií]a|\d{1,2}\s+de\s+[a-záéíóú]+(?:\s+de)?\s*\d{4}|\d{4})\b"#,
@@ -1062,12 +1066,16 @@ public struct NewsRadarTool: AgentTool {
         var req = URLRequest(url: url)
         req.timeoutInterval = 8
         guard let (data, _) = try? await URLSession.shared.data(for: req) else { return [] }
-        return parseRichRSS(xml: String(decoding: data, as: UTF8.self), allowLottery: allowLottery)
+        return parseRichRSSItems(xml: String(decoding: data, as: UTF8.self), allowLottery: allowLottery)
     }
 
     static func parseRichRSS(xml: String, allowLottery: Bool) -> [String] {
+        parseRichRSSItems(xml: xml, allowLottery: allowLottery).map(formatRSSItem)
+    }
+
+    static func parseRichRSSItems(xml: String, allowLottery: Bool) -> [LiveNewsItem] {
         let lotteryNoise = ["lotería", "loteria", "sorteo", "resultado del chance", "baloto", "astro luna", "astro sol", "chontico", "súper astro", "super astro", "horóscopo", "horoscopo"]
-        var items: [String] = []
+        var items: [LiveNewsItem] = []
         let blocks = xml.components(separatedBy: "<item>")
         for block in blocks.dropFirst() {
             if items.count >= 8 { break }
@@ -1077,11 +1085,17 @@ public struct NewsRadarTool: AgentTool {
                 let low = rawTitle.lowercased()
                 if lotteryNoise.contains(where: { low.contains($0) }) { continue }
             }
-            let pubDate = (extractTag(block, "pubDate") ?? "")
-                .replacingOccurrences(of: " GMT", with: "")
+            let rawPubDate = extractTag(block, "pubDate") ?? ""
+            let pubDate = rawPubDate.replacingOccurrences(of: " GMT", with: "")
             let sourceBlock = extractTagWithAttrs(block, "source")
             let publisher = sourceBlock?.inner.map(WebSearchTool.stripHTMLTags) ?? ""
             let publisherURL = sourceBlock?.attrs.flatMap { extractAttr($0, "url") } ?? ""
+            let articleURL = (extractTag(block, "link") ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            var cleanTitle = rawTitle
+            let sourceSuffix = " - \(publisher)"
+            if !publisher.isEmpty && cleanTitle.hasSuffix(sourceSuffix) {
+                cleanTitle = String(cleanTitle.dropLast(sourceSuffix.count))
+            }
             let descRaw = extractTag(block, "description") ?? ""
             let descDecoded = WebSearchTool.stripHTMLTags(
                 descRaw
@@ -1090,19 +1104,49 @@ public struct NewsRadarTool: AgentTool {
                     .replacingOccurrences(of: "&amp;", with: "&")
                     .replacingOccurrences(of: "&nbsp;", with: " ")
             )
-            var extra = ""
             let trimmedDesc = descDecoded
                 .replacingOccurrences(of: rawTitle, with: "")
+                .replacingOccurrences(of: cleanTitle, with: "")
                 .replacingOccurrences(of: publisher, with: "")
                 .trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(.init(charactersIn: "-·•")))
-            if trimmedDesc.count >= 25 {
-                extra = " — " + String(trimmedDesc.prefix(160))
-            }
-            let cite = !publisherURL.isEmpty ? "[\(publisher.isEmpty ? "Fuente" : publisher)](\(publisherURL))" : publisher
-            let meta = [cite, pubDate].filter { !$0.isEmpty }.joined(separator: " · ")
-            items.append("• \(rawTitle)\(extra)" + (meta.isEmpty ? "" : " (\(meta))"))
+            let summary = trimmedDesc.count >= 25 ? String(trimmedDesc.prefix(160)) : nil
+            items.append(
+                LiveNewsItem(
+                    title: cleanTitle,
+                    summary: summary,
+                    source: publisher.isEmpty ? nil : publisher,
+                    sourceURL: publisherURL.isEmpty ? nil : publisherURL,
+                    articleURL: articleURL.isEmpty ? nil : articleURL,
+                    publishedAt: parseRSSDate(rawPubDate),
+                    publishedLabel: pubDate.isEmpty ? nil : pubDate
+                )
+            )
         }
         return items
+    }
+
+    private static func formatRSSItem(_ item: LiveNewsItem) -> String {
+        var text = "• \(item.title)"
+        if let summary = item.summary, !summary.isEmpty {
+            text += " — \(summary)"
+        }
+        let cite: String
+        if let sourceURL = item.sourceURL, !sourceURL.isEmpty {
+            let sourceName = item.source.flatMap { $0.isEmpty ? nil : $0 } ?? "Fuente"
+            cite = "[\(sourceName)](\(sourceURL))"
+        } else {
+            cite = item.source ?? ""
+        }
+        let meta = [cite, item.publishedLabel ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")
+        if !meta.isEmpty { text += " (\(meta))" }
+        return text
+    }
+
+    private static func parseRSSDate(_ raw: String) -> Date? {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss Z"
+        return formatter.date(from: raw)
     }
 
     private static func fetchHackerNewsTop() async -> [String] {

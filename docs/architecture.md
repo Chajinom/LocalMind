@@ -53,7 +53,7 @@ There is currently no invisible automatic router between Gemma and MiniCPM. On a
 
 Living Responses v0 is intentionally conservative. The model is not asked to generate executable HTML or JavaScript for trusted interface elements. Instead, typed component metadata can be attached to an assistant message and rendered by reviewed SwiftUI code.
 
-The first component is `clock_card`: an explicit current-time question produces a live clock fed by the system clock and time zone. The component is persisted with the chat message, has a plain-text fallback in the assistant content and can be disabled in Settings.
+The first components are `clockCard` and `newsDigest`: an explicit current-time question produces a live clock fed by the system clock, while an explicit fresh-news question fetches structured RSS headlines without model inference and renders them as a native editorial digest. Components are persisted with the chat message, have plain-text fallback content for copy/history and can be disabled in Settings.
 
 This is the foundation for a future local component registry and evaluator. Free-form generated HTML remains separate in the existing artifact system, where it can be treated with a different trust model.
 
@@ -112,6 +112,6 @@ Actualmente no hay router automático invisible entre Gemma y MiniCPM. En una m�
 
 Respuestas Vivas v0 es intencionalmente conservador. Al modelo no se le pide generar HTML ejecutable ni JavaScript para elementos confiables de interfaz. En cambio, metadata tipada de componente puede adjuntarse a un mensaje del asistente y renderizarse con código SwiftUI revisado.
 
-El primer componente es `clock_card`: una pregunta explícita por la hora actual produce un reloj vivo alimentado por el reloj y zona horaria del sistema. El componente se persiste con el mensaje, tiene fallback de texto plano en la respuesta y puede desactivarse en Ajustes.
+Los primeros componentes son `clockCard` y `newsDigest`: una pregunta explícita por la hora actual produce un reloj vivo alimentado por el reloj del sistema, mientras una pregunta explícita por noticias frescas consulta titulares RSS estructurados sin inferencia de modelo y los renderiza como un digest editorial nativo. Los componentes se persisten con el mensaje, tienen fallback de texto plano para copiar/historial y pueden desactivarse en Ajustes.
 
 Esta es la base para un futuro registro local de componentes y evaluador. El HTML libre generado permanece separado en el sistema actual de artifacts, donde puede tratarse con un modelo de confianza distinto.

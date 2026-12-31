@@ -43,7 +43,7 @@ The optional OpenRouter integration is cloud-based and remains inactive until an
 - Chat, research tools, document reading, local knowledge workflows and memory browser.
 - Code Workshop with repository map, file reading/editing, compiler verification and explicit MiniCPM coding mode.
 - Optional OpenRouter cloud models with per-session cost accounting.
-- Experimental Living Responses: trusted local SwiftUI components can accompany answers, starting with a live clock card for explicit time questions.
+- Experimental Living Responses: trusted local SwiftUI components can accompany answers, starting with a live clock card and a native news digest fed by live RSS headlines.
 - Experimental macOS integrations for Mail, Calendar, Reminders, Notes, Shortcuts and desktop awareness.
 
 ## Hardware expectations
