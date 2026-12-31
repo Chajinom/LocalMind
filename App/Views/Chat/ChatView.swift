@@ -451,6 +451,12 @@ private struct AssistantMessageView: View {
                     AgentStepsTraceView(steps: traceSteps)
                 }
 
+                if !message.responseComponents.isEmpty {
+                    ForEach(message.responseComponents) { component in
+                        LiveResponseComponentView(component: component)
+                    }
+                }
+
                 if !message.content.isEmpty {
                     MarkdownMessageContent(rawText: message.content)
                 } else if message.status == .streaming
@@ -834,9 +840,15 @@ struct ComposerView: View {
     @Environment(AppState.self) private var appState
     @FocusState private var focused: Bool
 
+    private var canAnswerLocally: Bool {
+        appState.pendingAttachments.isEmpty
+            && appState.preferences.livingResponsesEnabled
+            && LiveResponsePlanner.isDirectClockQuery(draft)
+    }
+
     private var canSend: Bool {
         (!draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !appState.pendingAttachments.isEmpty)
-            && appState.engineStatus == .ready
+            && (appState.engineStatus == .ready || canAnswerLocally)
             && !appState.isGenerating
     }
 

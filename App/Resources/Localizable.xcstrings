@@ -115,6 +115,24 @@
         "es" : { "stringUnit" : { "state" : "translated", "value" : "Elegir modelo" } }
       }
     },
+    "liveclock.answer" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "It’s %@" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Son las %@" } }
+      }
+    },
+    "liveclock.live" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "LIVE" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "EN VIVO" } }
+      }
+    },
+    "liveclock.title" : {
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Local time" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Hora local" } }
+      }
+    },
     "models.activate" : {
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Load" } },

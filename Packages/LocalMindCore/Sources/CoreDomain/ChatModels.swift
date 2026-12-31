@@ -178,6 +178,7 @@ public struct ChatMessage: Codable, Sendable, Identifiable, Equatable {
     public var toolName: String?
     public var agentSteps: [AgentToolStep]
     public var attachments: [ChatAttachment]
+    public var responseComponents: [LiveResponseComponent]
     public var usage: GenerationUsage?
     public var modelLabel: String?
 
@@ -192,6 +193,7 @@ public struct ChatMessage: Codable, Sendable, Identifiable, Equatable {
         toolName: String? = nil,
         agentSteps: [AgentToolStep] = [],
         attachments: [ChatAttachment] = [],
+        responseComponents: [LiveResponseComponent] = [],
         usage: GenerationUsage? = nil,
         modelLabel: String? = nil
     ) {
@@ -205,6 +207,7 @@ public struct ChatMessage: Codable, Sendable, Identifiable, Equatable {
         self.toolName = toolName
         self.agentSteps = agentSteps
         self.attachments = attachments
+        self.responseComponents = responseComponents
         self.usage = usage
         self.modelLabel = modelLabel
     }
@@ -221,6 +224,7 @@ public struct ChatMessage: Codable, Sendable, Identifiable, Equatable {
         self.toolName = try c.decodeIfPresent(String.self, forKey: .toolName)
         self.agentSteps = try c.decodeIfPresent([AgentToolStep].self, forKey: .agentSteps) ?? []
         self.attachments = try c.decodeIfPresent([ChatAttachment].self, forKey: .attachments) ?? []
+        self.responseComponents = try c.decodeIfPresent([LiveResponseComponent].self, forKey: .responseComponents) ?? []
         self.usage = try c.decodeIfPresent(GenerationUsage.self, forKey: .usage)
         self.modelLabel = try c.decodeIfPresent(String.self, forKey: .modelLabel)
     }

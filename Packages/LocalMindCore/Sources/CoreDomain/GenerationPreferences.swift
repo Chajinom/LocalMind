@@ -111,6 +111,7 @@ public struct GenerationPreferences: Codable, Sendable, Equatable {
     public var verbosity: ResponseVerbosity
     /// Controls deep chain-of-thought (`enable_thinking`) per message without restarting the engine.
     public var thinkingEnabled: Bool
+    public var livingResponsesEnabled: Bool
     /// Editable core identity & principles ("Soul") for Intermediate/Pro users.
     public var agentSoul: String
     /// Modular toggleable Skills injected when enabled.
@@ -144,6 +145,7 @@ public struct GenerationPreferences: Codable, Sendable, Equatable {
         macBookAirCoolMode: Bool = false,
         verbosity: ResponseVerbosity = .balanced,
         thinkingEnabled: Bool = false,
+        livingResponsesEnabled: Bool = true,
         agentSoul: String = Self.defaultSoul,
         skills: [AgentSkill] = AgentSkill.defaultBuiltIns,
         modelAliases: [String: String] = [:],
@@ -160,6 +162,7 @@ public struct GenerationPreferences: Codable, Sendable, Equatable {
         self.macBookAirCoolMode = macBookAirCoolMode
         self.verbosity = verbosity
         self.thinkingEnabled = thinkingEnabled
+        self.livingResponsesEnabled = livingResponsesEnabled
         self.agentSoul = agentSoul
         self.skills = skills
         self.modelAliases = modelAliases
@@ -179,6 +182,7 @@ public struct GenerationPreferences: Codable, Sendable, Equatable {
         self.macBookAirCoolMode = try c.decodeIfPresent(Bool.self, forKey: .macBookAirCoolMode) ?? false
         self.verbosity = try c.decodeIfPresent(ResponseVerbosity.self, forKey: .verbosity) ?? .balanced
         self.thinkingEnabled = try c.decodeIfPresent(Bool.self, forKey: .thinkingEnabled) ?? false
+        self.livingResponsesEnabled = try c.decodeIfPresent(Bool.self, forKey: .livingResponsesEnabled) ?? true
         self.agentSoul = try c.decodeIfPresent(String.self, forKey: .agentSoul) ?? Self.defaultSoul
         var loadedSkills = try c.decodeIfPresent([AgentSkill].self, forKey: .skills) ?? AgentSkill.defaultBuiltIns
         for builtIn in AgentSkill.defaultBuiltIns {

@@ -1160,8 +1160,11 @@ final class AppState {
     func send(_ text: String) {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let outgoingAttachments = pendingAttachments
+        let canAnswerLocally = outgoingAttachments.isEmpty
+            && preferences.livingResponsesEnabled
+            && LiveResponsePlanner.isDirectClockQuery(trimmed)
         guard (!trimmed.isEmpty || !outgoingAttachments.isEmpty),
-              engineStatus == .ready,
+              engineStatus == .ready || canAnswerLocally,
               !isGenerating else { return }
         pendingAttachments.removeAll()
         isGenerating = true
@@ -1214,6 +1217,40 @@ final class AppState {
                 }
             }
 
+            if canAnswerLocally {
+                let components = LiveResponsePlanner.components(
+                    forUserText: effectivePrompt,
+                    enabled: true
+                )
+                var timeStyle = Date.FormatStyle.dateTime.hour().minute().second()
+                if let zoneID = components.first?.props["timezone"],
+                   let zone = TimeZone(identifier: zoneID) {
+                    timeStyle.timeZone = zone
+                }
+                let answer = String(
+                    format: String(localized: "liveclock.answer"),
+                    Date().formatted(timeStyle)
+                )
+                let assistant = ChatMessage(
+                    role: .assistant,
+                    content: answer,
+                    status: .completed,
+                    responseComponents: components,
+                    modelLabel: "Local"
+                )
+                try? await chatRepo?.insert(message: assistant, conversationID: conversationID)
+                messages.append(assistant)
+                if var conversation = conversations.first(where: { $0.id == conversationID }) {
+                    conversation.updatedAt = .init()
+                    try? await chatRepo?.updateConversation(conversation)
+                    if let index = conversations.firstIndex(where: { $0.id == conversationID }) {
+                        conversations[index] = conversation
+                    }
+                }
+                isGenerating = false
+                return
+            }
+
             await runGenerationTurn(
                 conversationID: conversationID,
                 userMessage: userMessage,
@@ -1228,6 +1265,10 @@ final class AppState {
         autoInitialTitle: String?
     ) async {
         var assistant = ChatMessage(role: .assistant, content: "", status: .streaming)
+        assistant.responseComponents = LiveResponsePlanner.components(
+            forUserText: userMessage.content,
+            enabled: preferences.livingResponsesEnabled
+        )
         try? await chatRepo?.insert(message: assistant, conversationID: conversationID)
         messages.append(assistant)
 

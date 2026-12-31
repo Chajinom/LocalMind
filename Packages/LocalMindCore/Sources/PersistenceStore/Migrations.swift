@@ -13,6 +13,7 @@ public enum Migrations {
         if current < 8 { try migrateTo8(db: db) }
         if current < 9 { try migrateTo9(db: db) }
         if current < 10 { try migrateTo10(db: db) }
+        if current < 11 { try migrateTo11(db: db) }
     }
 
     private static func migrateTo1(db: SQLDatabase) throws {
@@ -256,5 +257,10 @@ public enum Migrations {
             """
         )
         try db.setUserVersion(10)
+    }
+
+    private static func migrateTo11(db: SQLDatabase) throws {
+        try db.executeRaw("ALTER TABLE message ADD COLUMN response_components_json TEXT;")
+        try db.setUserVersion(11)
     }
 }

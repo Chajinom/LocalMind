@@ -49,6 +49,14 @@ This is intentional: replacing the stable engine for every model just to support
 
 There is currently no invisible automatic router between Gemma and MiniCPM. On a 16 GB machine, switching large models has real cost. The user chooses the coding model explicitly in the Code Workshop.
 
+### Living Responses experiment
+
+Living Responses v0 is intentionally conservative. The model is not asked to generate executable HTML or JavaScript for trusted interface elements. Instead, typed component metadata can be attached to an assistant message and rendered by reviewed SwiftUI code.
+
+The first component is `clock_card`: an explicit current-time question produces a live clock fed by the system clock and time zone. The component is persisted with the chat message, has a plain-text fallback in the assistant content and can be disabled in Settings.
+
+This is the foundation for a future local component registry and evaluator. Free-form generated HTML remains separate in the existing artifact system, where it can be treated with a different trust model.
+
 ---
 
 ## Español
@@ -99,3 +107,11 @@ Esto es intencional: reemplazar el motor estable de todos los modelos solo para 
 ### Filosofía de routing de modelos
 
 Actualmente no hay router automático invisible entre Gemma y MiniCPM. En una máquina de 16 GB, cambiar modelos grandes tiene costo real. El usuario elige explícitamente el modelo de código en el Taller.
+
+### Experimento de Respuestas Vivas
+
+Respuestas Vivas v0 es intencionalmente conservador. Al modelo no se le pide generar HTML ejecutable ni JavaScript para elementos confiables de interfaz. En cambio, metadata tipada de componente puede adjuntarse a un mensaje del asistente y renderizarse con código SwiftUI revisado.
+
+El primer componente es `clock_card`: una pregunta explícita por la hora actual produce un reloj vivo alimentado por el reloj y zona horaria del sistema. El componente se persiste con el mensaje, tiene fallback de texto plano en la respuesta y puede desactivarse en Ajustes.
+
+Esta es la base para un futuro registro local de componentes y evaluador. El HTML libre generado permanece separado en el sistema actual de artifacts, donde puede tratarse con un modelo de confianza distinto.

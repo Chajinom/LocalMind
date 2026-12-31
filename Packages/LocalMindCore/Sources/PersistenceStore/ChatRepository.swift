@@ -49,7 +49,7 @@ public actor ChatRepository {
             """
             SELECT id, role, content, thinking, status,
                    tool_calls_json, tool_call_id, tool_name, agent_steps_json, attachments_json,
-                   usage_json, model_label
+                   usage_json, model_label, response_components_json
             FROM message
             WHERE conversation_id=?
             ORDER BY created_at ASC;
@@ -65,20 +65,21 @@ public actor ChatRepository {
         let persistedAttachments = message.attachments.map(\.strippedForPersistence)
         let attachmentsJSON = Self.encodeJSON(persistedAttachments.isEmpty ? nil : persistedAttachments)
         let usageJSON = Self.encodeJSON(message.usage)
+        let componentsJSON = Self.encodeJSON(message.responseComponents.isEmpty ? nil : message.responseComponents)
         try db.execute(
             """
             INSERT INTO message (
                 id, conversation_id, parent_id, role, content, thinking, status,
                 tool_calls_json, tool_call_id, tool_name, agent_steps_json, attachments_json,
-                usage_json, model_label, created_at
+                usage_json, model_label, response_components_json, created_at
             )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
             """,
             params: [
                 message.id, conversationID, parentID, message.role.rawValue,
                 message.content, message.thinking, message.status.rawValue,
                 toolCallsJSON, message.toolCallID, message.toolName, stepsJSON, attachmentsJSON,
-                usageJSON, message.modelLabel, Date()
+                usageJSON, message.modelLabel, componentsJSON, Date()
             ]
         )
     }
@@ -89,18 +90,19 @@ public actor ChatRepository {
         let persistedAttachments = message.attachments.map(\.strippedForPersistence)
         let attachmentsJSON = Self.encodeJSON(persistedAttachments.isEmpty ? nil : persistedAttachments)
         let usageJSON = Self.encodeJSON(message.usage)
+        let componentsJSON = Self.encodeJSON(message.responseComponents.isEmpty ? nil : message.responseComponents)
         try db.execute(
             """
             UPDATE message
             SET content=?, thinking=?, status=?,
                 tool_calls_json=?, tool_call_id=?, tool_name=?, agent_steps_json=?, attachments_json=?,
-                usage_json=?, model_label=?
+                usage_json=?, model_label=?, response_components_json=?
             WHERE id=?;
             """,
             params: [
                 message.content, message.thinking, message.status.rawValue,
                 toolCallsJSON, message.toolCallID, message.toolName, stepsJSON, attachmentsJSON,
-                usageJSON, message.modelLabel, message.id
+                usageJSON, message.modelLabel, componentsJSON, message.id
             ]
         )
     }
@@ -121,20 +123,21 @@ public actor ChatRepository {
             let persistedAttachments = message.attachments.map(\.strippedForPersistence)
             let attachmentsJSON = Self.encodeJSON(persistedAttachments.isEmpty ? nil : persistedAttachments)
             let usageJSON = Self.encodeJSON(message.usage)
+            let componentsJSON = Self.encodeJSON(message.responseComponents.isEmpty ? nil : message.responseComponents)
             try db.execute(
                 """
                 INSERT INTO message (
                     id, conversation_id, parent_id, role, content, thinking, status,
                     tool_calls_json, tool_call_id, tool_name, agent_steps_json, attachments_json,
-                    usage_json, model_label, created_at
+                    usage_json, model_label, response_components_json, created_at
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 params: [
                     message.id, conversationID, UUID?.none, message.role.rawValue,
                     message.content, message.thinking, message.status.rawValue,
                     toolCallsJSON, message.toolCallID, message.toolName, stepsJSON, attachmentsJSON,
-                    usageJSON, message.modelLabel, baseDate.addingTimeInterval(Double(idx) * 0.01)
+                    usageJSON, message.modelLabel, componentsJSON, baseDate.addingTimeInterval(Double(idx) * 0.01)
                 ]
             )
         }
@@ -174,6 +177,7 @@ public actor ChatRepository {
         let steps = decodeJSON([AgentToolStep].self, from: row["agent_steps_json"]?.string) ?? []
         let attachments = decodeJSON([ChatAttachment].self, from: row["attachments_json"]?.string) ?? []
         let usage = decodeJSON(GenerationUsage.self, from: row["usage_json"]?.string)
+        let responseComponents = decodeJSON([LiveResponseComponent].self, from: row["response_components_json"]?.string) ?? []
         return ChatMessage(
             id: id,
             role: role,
@@ -185,6 +189,7 @@ public actor ChatRepository {
             toolName: row["tool_name"]?.string,
             agentSteps: steps,
             attachments: attachments,
+            responseComponents: responseComponents,
             usage: usage,
             modelLabel: row["model_label"]?.string
         )

@@ -122,6 +122,22 @@ struct SettingsView: View {
             }
             .toggleStyle(.switch)
 
+            Toggle(isOn: state.preferences.livingResponsesEnabled) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text("Respuestas vivas")
+                            .font(.system(size: 13, weight: .semibold))
+                        Image(systemName: "sparkles.rectangle.stack.fill")
+                            .font(.system(size: 11, weight: .bold))
+                            .foregroundStyle(.teal)
+                    }
+                    Text("Muestra componentes locales interactivos cuando una respuesta se beneficia de ellos, como un reloj vivo al preguntar la hora.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .toggleStyle(.switch)
+
             Toggle(isOn: state.preferences.includeSources) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Mostrar fuentes al final")

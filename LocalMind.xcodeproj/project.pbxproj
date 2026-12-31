@@ -26,6 +26,7 @@
 		A6674811A1F6D5DC6164BE9F /* ContextRingPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3A2B66856DF5C83EF03CCB /* ContextRingPill.swift */; };
 		ACD9C06D0D898A702AF87BF1 /* MemoryBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0DEA6999AC8ACE85CB976F /* MemoryBankView.swift */; };
 		B6AEDAB4104982412B75A501 /* PersistenceStore in Frameworks */ = {isa = PBXBuildFile; productRef = A9890D9A56A2640A6883A954 /* PersistenceStore */; };
+		C19218860F3EE915F35422F9 /* LiveResponseComponentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B8FFFD6D554EB9328B9BDC /* LiveResponseComponentView.swift */; };
 		D4D9844AB81A038C3C2A70CB /* SecondBrainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF797B995EAFFBE8D722753B /* SecondBrainView.swift */; };
 		DE29623188E108A5F5F6FD35 /* CoreDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 6180BAFDA1460C47757EBD3C /* CoreDomain */; };
 		F4A6B7BBBECF6114CD66DDE9 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 3206DB3313FF2176EC3BF2B8 /* Localizable.xcstrings */; };
@@ -44,6 +45,7 @@
 		87EAE852C6A011E6469378D9 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowView.swift; sourceTree = "<group>"; };
 		88D6F793A2C73ABC849255CF /* LocalMind.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LocalMind.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F2AB39ECC8258212489C9AC /* WorkflowsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowsView.swift; sourceTree = "<group>"; };
+		A0B8FFFD6D554EB9328B9BDC /* LiveResponseComponentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveResponseComponentView.swift; sourceTree = "<group>"; };
 		A21D888C9CC9D19EC954FC4A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B0FA5E673030C20D039D6A3E /* LocalMindApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMindApp.swift; sourceTree = "<group>"; };
 		BB0DEA6999AC8ACE85CB976F /* MemoryBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MemoryBankView.swift; sourceTree = "<group>"; };
@@ -138,6 +140,7 @@
 				CB45EB3FCCDAA3F0F55F1160 /* AgentTraceView.swift */,
 				22FCB269650FF76E500A5CC6 /* ChatView.swift */,
 				3D3A2B66856DF5C83EF03CCB /* ContextRingPill.swift */,
+				A0B8FFFD6D554EB9328B9BDC /* LiveResponseComponentView.swift */,
 				1B5FE5DD398B1C60ACF961F3 /* SkillsPopoverPill.swift */,
 			);
 			path = Chat;
@@ -314,6 +317,7 @@
 				6F111CDA03B1650FCE26D19B /* CodeWorkshopView.swift in Sources */,
 				431FE59563302614628D6526 /* CommandPaletteOverlay.swift in Sources */,
 				A6674811A1F6D5DC6164BE9F /* ContextRingPill.swift in Sources */,
+				C19218860F3EE915F35422F9 /* LiveResponseComponentView.swift in Sources */,
 				8CF1C597A351A949ACA5F7A6 /* LocalMindApp.swift in Sources */,
 				178B193F4936F4BBD9B73F56 /* MainWindowView.swift in Sources */,
 				ACD9C06D0D898A702AF87BF1 /* MemoryBankView.swift in Sources */,

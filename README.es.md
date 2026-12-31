@@ -43,6 +43,7 @@ La integración opcional de OpenRouter usa la nube y permanece inactiva hasta qu
 - Chat, herramientas de investigación, lectura de documentos, workflows de conocimiento local y navegador de memoria.
 - Taller de Código con mapa de repositorio, lectura/edición de archivos, verificación de compilador y modo explícito de codificación MiniCPM.
 - Modelos opcionales de OpenRouter con contabilidad de costos por sesión.
+- Respuestas Vivas experimentales: componentes locales confiables en SwiftUI pueden acompañar respuestas, empezando con una tarjeta de reloj vivo al preguntar la hora.
 - Integraciones experimentales de macOS para Mail, Calendario, Recordatorios, Notas, Atajos y conciencia del escritorio.
 
 ## Expectativas de hardware

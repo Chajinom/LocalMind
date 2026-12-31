@@ -67,4 +67,28 @@ final class PersistenceStoreTests: XCTestCase {
         let messages = try await repo.messages(in: conversation.id)
         XCTAssertTrue(messages.isEmpty)
     }
+
+    func testResponseComponentsRoundTrip() async throws {
+        let (repo, dir) = try makeRepo()
+        defer { try? FileManager.default.removeItem(at: dir) }
+
+        let conversation = Conversation(title: "Componentes")
+        try await repo.createConversation(conversation)
+        let component = LiveResponseComponent(
+            kind: .clockCard,
+            props: ["timezone": "America/Bogota", "style": "digital"]
+        )
+        let message = ChatMessage(
+            role: .assistant,
+            content: "Son las 3:06 p.m.",
+            responseComponents: [component]
+        )
+        try await repo.insert(message: message, conversationID: conversation.id)
+
+        let messages = try await repo.messages(in: conversation.id)
+        XCTAssertEqual(messages.first?.responseComponents.count, 1)
+        XCTAssertEqual(messages.first?.responseComponents.first?.kind, .clockCard)
+        XCTAssertEqual(messages.first?.responseComponents.first?.props["timezone"], "America/Bogota")
+    }
+
 }
